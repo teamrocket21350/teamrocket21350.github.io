@@ -53,6 +53,12 @@ function sponsorSection(homepage = false) {
 function callout(title, copy, link = 'contact.html', label = 'Contact us') {
   return `<section class="callout"><div class="container callout-grid"><div><h2>${esc(title)}</h2><p>${esc(copy)}</p></div>${btn(link, label, 'button-light')}</div></section>`;
 }
+const featuredRobot = robots.find(r => r.featured);
+function currentRobotSection(homepage = false) {
+  if (!featuredRobot) return '';
+  const r = featuredRobot;
+  return `<section class="current-robot" id="lugia" aria-labelledby="current-robot-title"><div class="container current-robot-grid"><div class="current-robot-copy"><h2 id="current-robot-title" class="display current-robot-title">${esc(r.name)}</h2><p class="current-robot-season">${esc(r.game)}, ${esc(r.season)}</p>${homepage ? '<a class="text-link" href="robot.html#lugia">Our robots</a>' : ''}</div>${photo(r.image, r.alt, r.caption, 'current-robot-photo', !homepage)}</div></section>`;
+}
 function layout(id, title, description, content) {
   return `<!doctype html>
 <html lang="en">
@@ -71,7 +77,7 @@ function layout(id, title, description, content) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="app.js?v=5" defer></script>
 </head>
 <body id="top" data-page="${id}">
@@ -95,6 +101,7 @@ const home = `
   </div>
   <div class="hero-visual">${star('hero-star')}${photo(team.photo.image, team.photo.alt, team.photo.caption, 'hero-photo', true)}</div>
 </div></section>
+${currentRobotSection(true)}
 <section class="section container about-section">
   <div class="section-heading"><h2 class="display section-title">Our Mission</h2></div>
   <div class="about-copy"><p>${esc(team.mission)}</p><a class="text-link" href="team.html">More about the team</a></div>
@@ -114,7 +121,8 @@ const teamPage = `${pageHead('Our Team')}
 ${callout('Interested in joining?', 'Contact us to ask about the team and opportunities to get involved.', 'contact.html', 'Contact the team!')}`;
 
 const robotPage = `${pageHead('Our Robot')}
-<div class="container robot-seasons">${robots.map((r, i) => `<section class="robot-showcase${r.image ? '' : ' robot-showcase-text'}" aria-labelledby="robot-season-${i}">${r.image ? photo(r.image, r.alt || `${r.game} robot`, `${r.game}, ${r.season}`, 'robot-large', i === 0) : ''}<div class="robot-story"><p class="eyebrow">${esc(r.season)} season</p><h2 id="robot-season-${i}" class="display section-title">${esc(r.game)}</h2></div>${r.resultsSeason ? btn('awards.html?season=' + encodeURIComponent(r.resultsSeason), 'View season results', 'button-ghost robot-results') : ''}</section>`).join('')}</div>
+${currentRobotSection()}
+<div class="container robot-seasons">${robots.filter(r => r !== featuredRobot).map((r, i) => `<section class="robot-showcase${r.image ? '' : ' robot-showcase-text'}" aria-labelledby="robot-season-${i}">${r.image ? photo(r.image, r.alt || `${r.game} robot`, `${r.game}, ${r.season}`, 'robot-large') : ''}<div class="robot-story"><p class="eyebrow">${esc(r.season)} season</p><h2 id="robot-season-${i}" class="display section-title">${esc(r.game)}</h2></div>${r.resultsSeason ? btn('awards.html?season=' + encodeURIComponent(r.resultsSeason), 'View season results', 'button-ghost robot-results') : ''}</section>`).join('')}</div>
 <section class="container robot-update"><div><h2>Updates from the team</h2><p>See more of our robot and competitions on Instagram.</p></div>${ext(team.instagram, esc(team.instagramHandle))}</section>`;
 
 const outreachPage = `${pageHead('Outreach')}

@@ -167,6 +167,23 @@ summary::-webkit-details-marker { display: none; }
 details[open] > summary .plus { transform: rotate(45deg); }
 
 /* Robot */
+.current-robot { background: var(--lilac); border-block: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 4.5rem); scroll-margin-top: 110px; }
+.current-robot-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.8fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.current-robot-title { font-size: clamp(64px, 8.5vw, 116px); color: var(--purple-dark); }
+.current-robot-season { color: var(--muted); font-size: 1rem; margin-top: 20px; }
+.current-robot-copy .text-link { font-size: 1rem; margin-top: 22px; }
+.current-robot-photo { min-width: 0; }
+.current-robot-photo .photo-open { aspect-ratio: auto; background: transparent; }
+.current-robot-photo img { width: 100%; height: auto; }
+.current-robot-photo figcaption { color: var(--ink); font-size: 1rem; padding-top: 12px; }
+body[data-page='robot'] .current-robot { margin-bottom: 64px; }
+@media (max-width: 760px) {
+  .current-robot-grid { grid-template-columns: 1fr; gap: 28px; }
+  .current-robot-title { font-size: clamp(64px, 13vw, 100px); }
+  .current-robot-season { margin-top: 12px; }
+  .current-robot-copy .text-link { margin-top: 12px; }
+  body[data-page='robot'] .current-robot { margin-bottom: 42px; }
+}
 .robot-seasons { margin-bottom: 64px; }
 .robot-showcase { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 24px 65px; padding-block: 42px; border-top: 1px solid var(--line); }
 .robot-showcase:first-child { padding-top: 0; border-top: 0; }

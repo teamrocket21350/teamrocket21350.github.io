@@ -112,8 +112,18 @@ export const members = [
   }
 ];
 
-// ROBOTS: newest first. Add BIOBUZZ here when its actual robot photo is available.
+// ROBOTS: newest first. The featured robot appears prominently on Home and Robot.
 export const robots = [
+  {
+    "name": "Lugia",
+    "featured": true,
+    "season": "2026–27",
+    "game": "BIOBUZZ",
+    "image": "assets/robot-lugia-meet-1.png",
+    "alt": "Team Rocket's Lugia robot on the competition field at Meet 1",
+    "caption": "Meet 1 robot",
+    "resultsSeason": ""
+  },
   {
     "season": "2025–26",
     "game": "DECODE",
