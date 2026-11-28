@@ -29,7 +29,7 @@ export const team = {
     "caption": "Team Rocket"
   },
   "about": "Our team is made up of 8 members across the Chicagoland area. We have been competing in FTC for four years.",
-  "sponsorThanks": "We would not be who we are without our sponsors! Thank you to Google, Young Innovator Institute, Morningstar, The Wyndham Garden Kenosha Harborside, and Days Inn and Suites Hammond for your generous contributions. As a community team, we rely on sponsors to operate our team and spread STEM throughout our community."
+  "sponsorThanks": "We would not be who we are without our sponsors! Thank you to Google, Young Innovator Institute, Morningstar, The Wyndham Garden Kenosha Harborside, Treasures, and Naperville Running Company for your generous contributions. As a community team, we rely on sponsors to operate our team and spread STEM throughout our community."
 };
 
 // FIRST AND FTC: introductions shown before the team information.
@@ -708,9 +708,14 @@ export const sponsors = [
     "website": ""
   },
   {
-    "name": "Days Inn and Suites Hammond",
-    "image": "assets/sponsor-days-inn.png",
-    "website": ""
+    "name": "Treasures",
+    "image": "assets/sponsor-treasures.png",
+    "website": "https://treasuresnaperville.com/"
+  },
+  {
+    "name": "Naperville Running Company",
+    "image": "assets/sponsor-naperville-running.png",
+    "website": "https://runningcompany.com/"
   }
 ];
 
