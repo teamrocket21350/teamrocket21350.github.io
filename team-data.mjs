@@ -704,7 +704,7 @@ export const sponsors = [
   },
   {
     "name": "The Wyndham Garden Kenosha Harborside",
-    "image": "assets/sponsor-wyndham.png",
+    "image": "assets/sponsor-wyndham-kenosha.svg",
     "website": ""
   },
   {
